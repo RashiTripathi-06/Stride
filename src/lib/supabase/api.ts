@@ -390,7 +390,8 @@ export async function fetchDsaSessions(userId: string): Promise<DsaSession[]> {
     const topics = (row.dsa_session_topics ?? [])
       .map((link) => link.dsa_topics)
       .filter((t): t is DsaTopic => Boolean(t));
-    const { dsa_session_topics: _omit, ...rest } = row;
+    const { dsa_session_topics: omit, ...rest } = row;
+    void omit;
     return { ...rest, topics };
   });
 }

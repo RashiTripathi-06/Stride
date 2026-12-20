@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
 import { FieldLabel, Input, Select, Textarea } from '@/components/ui/Input';
@@ -15,35 +15,37 @@ export function FocusCompletionModal({
   categories: Category[];
   dsaTopics: DsaTopic[];
 }) {
-  const {
-    state,
-    elapsedMinutes,
-    completionModalOpen,
-    setCompletionModalOpen,
-    markLogged,
-    reset,
-  } = useFocusTimer();
+  const { completionModalOpen, setCompletionModalOpen, state } = useFocusTimer();
+  if (!completionModalOpen) return null;
+  return (
+    <FocusCompletionModalInner
+      key={`${state.id}-${state.startedAtMs ?? 'idle'}`}
+      categories={categories}
+      dsaTopics={dsaTopics}
+      onClose={() => setCompletionModalOpen(false)}
+    />
+  );
+}
+
+function FocusCompletionModalInner({
+  categories,
+  dsaTopics,
+  onClose,
+}: {
+  categories: Category[];
+  dsaTopics: DsaTopic[];
+  onClose: () => void;
+}) {
+  const { state, elapsedMinutes, markLogged, reset } = useFocusTimer();
   const mutations = useStrideMutations();
 
-  const [duration, setDuration] = useState(elapsedMinutes);
+  const [duration, setDuration] = useState(Math.max(1, elapsedMinutes));
   const [title, setTitle] = useState(state.label || 'Focus session');
   const [categoryId, setCategoryId] = useState<string>(state.categoryId ?? '');
   const [sessionType, setSessionType] = useState<DsaSessionType>(state.dsaSessionType);
   const [questionsCompleted, setQuestionsCompleted] = useState('0');
   const [notes, setNotes] = useState('');
   const [selectedTopicIds, setSelectedTopicIds] = useState<string[]>([]);
-
-  useEffect(() => {
-    if (completionModalOpen) {
-      setDuration(Math.max(1, elapsedMinutes));
-      setTitle(state.label || 'Focus session');
-      setCategoryId(state.categoryId ?? '');
-      setSessionType(state.dsaSessionType);
-      setQuestionsCompleted('0');
-      setNotes('');
-      setSelectedTopicIds([]);
-    }
-  }, [completionModalOpen, elapsedMinutes, state.label, state.categoryId, state.dsaSessionType]);
 
   const toggleTopic = (id: string) => {
     setSelectedTopicIds((prev) =>
@@ -97,8 +99,8 @@ export function FocusCompletionModal({
 
   return (
     <Dialog
-      open={completionModalOpen}
-      onClose={() => setCompletionModalOpen(false)}
+      open
+      onClose={onClose}
       title={state.isDsa ? 'Complete DSA Study Session' : 'Log Focus Session'}
       description={
         state.isDsa
