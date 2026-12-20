@@ -1,27 +1,51 @@
-# Architecture Overview
+# Stride Architecture
 
-## Current Baseline (Daily Planner)
+## System Overview
 
-The current codebase is a single-page client-side application built with React 19, TypeScript, Vite, and Tailwind CSS v4.
+```mermaid
+flowchart LR
+    UI["React 19 + Tailwind CSS 4"] --> Router["React Router v7"]
+    Router --> Pages["Today · Planner · DSA · Compare · Insights · History · Settings"]
+    Pages --> TQ["TanStack Query v5"]
+    Pages --> Timer["Timestamp Focus Timer (localStorage + Sync)"]
+    TQ --> API["Typed Supabase API Layer (src/lib/supabase/api.ts)"]
+    API --> Supa["Supabase (PostgreSQL + Auth + RLS)"]
+```
 
-### Core Modules
+## Folder Structure
 
-- **`src/types.ts`**: Defines the core domain models:
-  - `TimeBlock`: `'morning' | 'afternoon' | 'evening' | 'night'`
-  - `ActivityMode` & `MODES`: 10 predefined categories (`deep-work`, `tasks`, `meeting`, `learning`, `exercise`, `break`, `comms`, `creative`, `personal`, `wasted`)
-  - `PlannedActivity`, `LoggedActivity`, `TodoItem`, `MITItem`, `UserProfile`
-- **`src/storage.ts`**: Handles `localStorage` persistence under `dp_*` keys (`dp_planned`, `dp_logged`, `dp_profile`, `dp_todos`, `dp_mits`, `dp_theme`), JSON export/import, data reset, and daily logging streak calculation.
-- **`src/App.tsx`**: Implements the four main views (`today`, `compare`, `history`, `settings`), onboarding (`SetupCard`), focus timer (`TimerSection`), time-block planner/logger (`BlocksSection`, `EntryModal`), and theme switching.
-
-### Build & Bundling
-
-- `vite.config.ts` uses `@vitejs/plugin-react`, `@tailwindcss/vite`, and `vite-plugin-singlefile` to produce a self-contained production bundle in `dist/`.
-
-## Planned Direction (Stride)
-
-The repository will be incrementally evolved from this baseline into **Stride**, adding:
-
-- Study session tracking tailored for DSA & placement preparation
-- Spaced repetition / revision scheduling
-- Productivity and preparation analytics
-- Modularized components and state management
+```text
+├── .github/workflows/ci.yml              # Typecheck, lint, test, and build CI
+├── docs/
+│   ├── ARCHITECTURE.md                   # System architecture and folder overview
+│   └── DATABASE.md                       # Schema, ER diagram, RLS, and backup guide
+├── src/
+│   ├── app/providers/                    # ThemeProvider, ToastProvider
+│   ├── components/
+│   │   ├── layout/                       # AppShell (desktop sidebar + mobile nav)
+│   │   └── ui/                           # Button, Card, Input, Dialog, Badge, EmptyState, Skeleton
+│   ├── features/
+│   │   ├── analytics/                    # InsightsPage (Recharts analytics)
+│   │   ├── auth/                         # AuthProvider, AuthPage
+│   │   ├── compare/                      # ComparePage, compareMath
+│   │   ├── dashboard/                    # TodayPage, PrioritiesCard, DailyReflectionCard
+│   │   ├── dsa/                          # DsaPage, DsaSessionModal, dsaAnalytics
+│   │   ├── focus/                        # FocusTimerProvider, FocusTimerCard, FocusCompletionModal, timerMath
+│   │   ├── history/                      # HistoryPage (calendar + daily detail)
+│   │   ├── planner/                      # PlannerPage (daily/weekly + custom time blocks)
+│   │   ├── productivity/                 # QuickLogModal
+│   │   ├── settings/                     # SettingsPage, MigrationModal
+│   │   └── tasks/                        # TasksCard
+│   ├── hooks/                            # useStrideData (TanStack Query hooks & mutations)
+│   ├── lib/
+│   │   ├── supabase/                     # client.ts, api.ts
+│   │   ├── utils/                        # date.ts (overlap-free math, streak), cn.ts
+│   │   └── validation/                   # Centralized Zod schemas
+│   └── types/                            # database.ts, domain.ts
+├── supabase/
+│   └── migrations/
+│       └── 20261221000001_initial_schema.sql
+└── tests/
+    ├── unit/                             # Pure logic & Zod validation tests
+    └── integration/                      # React Testing Library UI tests
+```
