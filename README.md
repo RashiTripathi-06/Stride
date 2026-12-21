@@ -1,32 +1,53 @@
 # Stride
 
+**Progress, one session at a time.**  
 **Live App:** [stride-alpha-flame.vercel.app](https://stride-alpha-flame.vercel.app/)
 
-I built Stride because normal to-do apps and LeetCode trackers didn't match how I actually work. To-do lists don't show where your day went, and most DSA trackers force you into logging every single problem title instead of just tracking whether you showed up and put in the hours.
+---
 
-Stride is built around **day-blocking** — splitting the day into custom time blocks, planning what you intend to do, tracking what actually happened, and keeping a lightweight log of DSA study sessions alongside your regular classes, projects, and tasks.
+## The Problem With Every Other Tracker
+
+Most people end the day wondering where the time went.
+
+Standard to-do apps give you an endless checklist with no sense of time. When you treat the whole day as one giant list, one bad morning triggers the *"what-the-hell effect"* — you miss a 10 AM goal and mentally write off the rest of the day.
+
+Meanwhile, DSA and placement prep trackers force you into maintaining a massive database of individual question titles, tags, and difficulty ratings — turning a 90-minute study session into 15 minutes of data entry.
+
+**Stride fixes both.** It combines **part-of-day time-blocking** with **zero-friction DSA session tracking** so you can plan your day, execute without guilt, and see where your hours actually went.
 
 ---
 
-## What It Solves
+## The Psychology & Principles Behind Stride
 
-- **Day-blocking instead of endless lists:** Plan activities inside customizable time blocks (e.g., Morning, Afternoon, Evening, Night, or your own intervals) and compare what you planned against what you actually logged.
-- **Top 3 priorities:** Each day is capped at 3 priorities (enforced at the database level) so you don't turn your priority list into another backlog.
-- **Frictionless DSA tracking:** Start a focus timer or log a session in seconds — pick the session type (concepts, problem solving, revision, timed practice, mock interview, contest), enter **how many questions you completed**, and jot down short notes on what clicked or what to revisit. No question-database maintenance.
-- **Timer that doesn't lose your session:** The focus timer uses timestamps rather than `setInterval` ticks, so refreshing the page or switching tabs doesn't break it.
-- **Honest comparison & analytics:** See planned vs. overlap-free actual time, category breakdowns, and DSA study trends without inflated productivity scores. Unplanned work is tracked as unplanned — not labelled as wasted time.
+Stride is built on four proven ideas from engineers, founders, and researchers:
+
+- **Day-Tight Compartments (Sir William Osler & Dale Carnegie):** Instead of treating the day as one fragile unit, Stride splits your day into independent blocks (**Morning, Afternoon, Evening, Night**, or your own custom intervals). If your morning goes off track, you close the door on it and get a fresh start in the afternoon.
+- **Time-Block Planning (Cal Newport, *Deep Work*):** An unstructured to-do list lets reactive work eat your hours. Assigning work to concrete blocks forces you to confront how much time you actually have.
+- **Maker's Schedule (Paul Graham):** Deep technical work — like DSA or building projects — needs protected macro-blocks. Stride separates *planned blocks* from *actual logged time* so you can see whether your deep-work blocks actually happened.
+- **Timeboxing Over Checklists (Nir Eyal, *Indistractable*):** You can't measure whether you stayed on track if you never defined what you were supposed to be doing at a given hour. Stride's **Compare** view puts your planned blocks side-by-side with your real logs.
 
 ---
 
-## Core Pages
+## Why Stride Is Different
 
-- **Today:** Daily priorities (max 3), tasks (today, overdue, pending, completed), focus timer, DSA daily target progress, schedule, quick logging, and optional end-of-day reflection.
-- **Planner:** Daily and weekly calendar views with custom time blocks, expected durations, and status tracking (`planned`, `in_progress`, `completed`, `partial`, `cancelled`).
-- **DSA:** Overview, filterable session history with expandable notes, optional topic tags (18 defaults + custom topics), and session/topic analytics.
-- **Compare:** Side-by-side daily and weekly planned vs. actual time, DSA target vs. actual, and unplanned work.
-- **Insights:** 7 / 30 / 90-day charts for tracked hours, category allocation, DSA study time, and questions completed.
-- **History:** Monthly calendar with search and category filters; click any date to inspect that day's plans, logs, priorities, tasks, DSA notes, and reflection.
-- **Settings:** Study targets, light/dark/system theme, custom categories, custom time blocks, custom DSA topics, JSON/CSV export, and a `localStorage` migration tool for importing data from the earlier planner version.
+| Usual Productivity / DSA Trackers | Stride |
+| --- | --- |
+| Endless, guilt-inducing priority lists | **Hard-capped at 3 daily priorities** (enforced in UI & PostgreSQL) |
+| Whole-day pass/fail mindset | **Independent time blocks** — win the afternoon even if the morning slipped |
+| Bloated LeetCode clones requiring question-by-question entry | **Session-first DSA tracking**: pick session type, enter **how many questions you completed**, add a short note, done in 5 seconds |
+| `setInterval` timers that break on refresh | **Timestamp-based Focus Timer** that survives page refreshes, tab sleep, and navigation |
+| Fake productivity scores & "wasted time" shaming | **Overlap-free actuals** — unplanned work is tracked honestly as unplanned |
+
+---
+
+## Core Features
+
+- **Today Dashboard:** Top 3 priorities, due/overdue/pending tasks, persistent Focus Timer, DSA daily target progress, planned schedule, quick activity logging, and optional end-of-day reflection.
+- **Planner (Daily & Weekly):** Schedule activities inside custom time blocks, link optional tasks, and track status (`planned`, `in_progress`, `completed`, `partial`, `cancelled`).
+- **DSA Preparation Module:** Start a timed DSA session or log manually across 6 session types (*Learning concepts, Solving problems, Revising previous concepts, Timed practice, Mock interview, Contest practice*), manual question count, expandable session notes, and optional topic tags.
+- **Compare (Planned vs. Actual):** Daily and weekly breakdown of planned vs. overlap-free actual time, DSA target vs. actual, and unplanned work.
+- **Insights & History:** 7 / 30 / 90-day Recharts analytics and a clickable monthly calendar to inspect any past day's plans, logs, DSA notes, and reflections.
+- **Settings & Migration:** Custom categories, custom time blocks, custom DSA topics, JSON/CSV exports, and a built-in `localStorage` migration tool.
 
 ---
 
@@ -41,14 +62,14 @@ Stride is built around **day-blocking** — splitting the day into custom time b
 
 ## Local Setup
 
-1. Clone the repository and install dependencies:
+1. Clone and install:
    ```bash
    git clone https://github.com/RashiTripathi-06/stride.git
    cd stride
    npm install
    ```
 
-2. Create `.env` from `.env.example` and add your Supabase project URL and publishable/anon key:
+2. Copy `.env.example` to `.env` and add your Supabase credentials:
    ```env
    VITE_SUPABASE_URL=https://your-project-id.supabase.co
    VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
@@ -61,7 +82,7 @@ Stride is built around **day-blocking** — splitting the day into custom time b
    npm run dev
    ```
 
-### Checks
+### Verification
 
 ```bash
 npm run typecheck
